@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="cyber-wrapper">
+  <div class="scan-header">
+    <span class="scan-dot"></span>
+    <span class="scan-text">CYBER SECURITY CONSOLE</span>
+    <span class="scan-status">ONLINE</span>
+  </div>
+
+  <div class="panel">
+    <div class="panel-left">
+      <h2 class="panel-title">Password Security Analyzer</h2>
+      <p class="panel-subtitle">Type a password to run a live security scan.</p>
+
+      <label for="password" class="field-label">
+        <span class="label-prefix">#</span> Enter password
+      </label>
+      <div class="field-shell">
+        <input type="password" id="password" autocomplete="off" />
+        <button id="toggle-visibility" type="button">👁</button>
+      </div>
+
+      <div class="strength-wrapper">
+        <div class="strength-label-row">
+          <span>Strength</span>
+          <span id="rating">Waiting for input…</span>
+        </div>
+        <div id="strength-bar">
+          <div id="strength-fill"></div>
+        </div>
+        <div class="strength-scale">
+          <span>Very Weak</span>
+          <span>Weak</span>
+          <span>Medium</span>
+          <span>Strong</span>
+          <span>Very Strong</span>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span class="meta-label">Entropy</span>
+          <span id="entropy" class="meta-value">-</span>
+        </div>
+        <div class="meta-card" id="breach-card">
+          <span class="meta-label">Breach status</span>
+          <span id="pwned" class="meta-value">Not scanned</span>
+        </div>
+      </div>
+
+      <button class="scan-btn" id="scan-btn" type="button">
+        ▶ Run Deep Scan
+      </button>
+    </div>
+
+    <div class="panel-right">
+      <h3 class="log-title">Security hints</h3>
+      <ul id="feedback" class="log-list">
+        <li>Use at least 12–16 characters combining letters, numbers, and symbols.</li>
+        <li>Avoid personal info, patterns, and reused passwords.</li>
+      </ul>
+
+      <h3 class="log-title">Live console</h3>
+      <div class="console" id="console">
+        <div class="console-line">[READY] Awaiting password input…</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
